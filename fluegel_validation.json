@@ -1,0 +1,181 @@
+{
+ "rows": [
+  {
+   "glass": "CO",
+   "isokoms_impl": [
+    1322.0,
+    737.4,
+    563.1
+   ],
+   "isokoms_paper_model": null,
+   "isokoms_experiment": null,
+   "vft": [
+    -2.6143676958728097,
+    4345.832959066525,
+    265.7680855653582
+   ],
+   "melting_point_impl": 1468.1,
+   "melting_point_paper_model": 1468,
+   "melting_point_experiment": 1467
+  },
+  {
+   "glass": "710A",
+   "isokoms_impl": [
+    1313.7,
+    728.9,
+    551.1
+   ],
+   "isokoms_paper_model": [
+    1314,
+    729,
+    551
+   ],
+   "isokoms_experiment": [
+    1319,
+    731,
+    545
+   ],
+   "vft": [
+    -2.728923964990037,
+    4523.73654984516,
+    243.95421393248847
+   ],
+   "melting_point_impl": 1457.1,
+   "melting_point_paper_model": 1457,
+   "melting_point_experiment": 1464
+  },
+  {
+   "glass": "717A",
+   "isokoms_impl": [
+    1378.0,
+    731.3,
+    520.4
+   ],
+   "isokoms_paper_model": [
+    1378,
+    731,
+    520
+   ],
+   "isokoms_experiment": [
+    1388,
+    719,
+    514
+   ],
+   "vft": [
+    -3.176365040697217,
+    5796.559108422612,
+    138.42525551391435
+   ],
+   "melting_point_impl": 1526.4,
+   "melting_point_paper_model": 1526,
+   "melting_point_experiment": 1555
+  },
+  {
+   "glass": "711",
+   "isokoms_impl": [
+    1172.2,
+    614.0,
+    445.1
+   ],
+   "isokoms_paper_model": [
+    1172,
+    614,
+    445
+   ],
+   "isokoms_experiment": [
+    1185,
+    614,
+    443
+   ],
+   "vft": [
+    -2.701270860230217,
+    4276.878054632328,
+    154.1784247883208
+   ],
+   "melting_point_impl": 1309.7,
+   "melting_point_paper_model": 1310,
+   "melting_point_experiment": 1327
+  },
+  {
+   "glass": "710",
+   "isokoms_impl": [
+    1293.9,
+    731.8,
+    564.1
+   ],
+   "isokoms_paper_model": [
+    1294,
+    732,
+    564
+   ],
+   "isokoms_experiment": [
+    1293,
+    725,
+    556
+   ],
+   "vft": [
+    -2.620757234415014,
+    4187.632525287715,
+    277.6383147759018
+   ],
+   "melting_point_impl": 1434.2,
+   "melting_point_paper_model": 1434,
+   "melting_point_experiment": 1434
+  },
+  {
+   "glass": "DGG I",
+   "isokoms_impl": [
+    1302.7,
+    715.0,
+    535.3
+   ],
+   "isokoms_paper_model": [
+    1303,
+    715,
+    535
+   ],
+   "isokoms_experiment": [
+    1301,
+    721,
+    539
+   ],
+   "vft": [
+    -2.7618411010837374,
+    4597.813460526536,
+    223.84667433753128
+   ],
+   "melting_point_impl": 1446.1,
+   "melting_point_paper_model": 1446,
+   "melting_point_experiment": 1439
+  },
+  {
+   "glass": "WGS",
+   "isokoms_impl": [
+    946.8,
+    538.4,
+    418.6
+   ],
+   "isokoms_paper_model": [
+    947,
+    538,
+    418
+   ],
+   "isokoms_experiment": [
+    947,
+    565,
+    457
+   ],
+   "vft": [
+    -2.525873973491379,
+    2941.908019807996,
+    216.04868427033023
+   ],
+   "melting_point_impl": 1050.4,
+   "melting_point_paper_model": 1050,
+   "melting_point_experiment": 1048
+  }
+ ],
+ "max_abs_diff_impl_vs_paper_C": 0.40000000000009095,
+ "rmse_vs_experiment_melting_point_C": 14.239147914581553,
+ "note": "Implementation reproduces the paper model; experiment = certified/measured values quoted in the paper. WGS is outside the model validity range at 6.6 and 12.0."
+}
