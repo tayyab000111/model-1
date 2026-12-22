@@ -6,23 +6,42 @@ It extends the earlier forehearth model (https://tayyab000111.github.io/Furnace/
 
 ## What is in this zip
 
-Everything is in **one flat folder (31 files, no sub-folders)**, so GitHub's web upload takes it in one go.
+Everything is in **one flat folder (about 32 files, no sub-folders)**, so GitHub's web upload takes it in one go.
 
 | File | What it is |
 |---|---|
 | `index.html` | The page. Without the other files next to it, the page stays blank. |
 | `*.js`, `*.css`, `*.wasm` | The app code and the in-browser model runtime. |
 | `*.onnx`, `model_cards.json`, `fluegel_validation.json` | The prediction models and their test results. |
+| `logo.png` | The Belle Craft Glass logo. |
 | `synthetic_plant_year.csv`, `cfd_result.json` | Demonstration data and the flow-simulation result. |
 | `.nojekyll` | Hidden, empty file; tells GitHub to serve the files as they are. |
 | `source-code.zip` | Source code, training scripts, flow-simulation case and documentation (one file; GitHub does not need to unpack it). |
 | `README.md` | This file. |
 
+## What is new in version 4 (22 Dec 2026)
+
+- **B · Temperature rebuilt natively**: the original furnace model is no longer embedded or linked. Its 3D view, control screen, zone sections, forming-line cards, viscosity tool, graphs and constants are now part of the app and run on the same simulation as every other tab.
+- **Control screen** with the three melter crowns and all 13 throat, distributor and forehearth A/B/C zones: setpoint (SP) and actual (PV) shown separately, − / + buttons, glass out, burner output, fan and cooling air. Changes show at once in the 3D model, graphs, viscosity and gob weight.
+- **Zone temperatures in 3D**: live SP / PV / glass tags on every zone; channel glass coloured on its own 1150–1320 °C scale.
+- **3D navigation**: zoom towards the cursor, double-click any part to fly to it, new Throat, Distributor, Forehearths and Spout A/B/C views; labels fade out close up, so the spouts can be inspected in detail.
+- **AI models** tab rewritten for management presentation.
+- **User guide** (Word, editable) delivered separately: `Glass-Production-Intelligence-User-Guide.docx`.
+
+## What is new in version 3 (22 Dec 2026)
+
+- **Belle Craft Glass** logo and name at the top left; **EN / 中文 / EN + 中文** language switch, **Save** and **Reset** at the top right.
+- **Time controls** for every simulation at once: Pause 暂停, Real time, 1 min/s, 10 min/s, 1 h/s (also drive the original model).
+- **Furnace rebuilt from the engineering drawing**: melting tank 6.0 × 3.5 m, end-port regenerative firing with two ports, twin regenerators with the drawn checker layers, decks at +3.900 and +10.000 m, foundation 25 × 10 m. Dimensions not on the drawing are listed in `ASSUMPTIONS_AND_LIMITS.md` (inside the source zip) and marked A in the app.
+- **B · Temperature** now contains the **original live furnace model** (throat → distributor → forehearths), linked both ways with the twin (replaced in version 4 by the native model), plus the glass-path transport model with real delays, throat geometry inputs, a tracer, burner-plane sections and the combustion-space plan view.
+- **K · Batch, redox & bubbles**: batch blanket, reactions and gas release, redox and sulfate fining, bubble tracking, flue-gas composition.
+- **C · Gas**: the energy intensity map is now live and 3D (rotate, or switch to a flat map). No cloud-sharing links anywhere.
+
 ## Publish it on GitHub Pages (no programming needed)
 
 The page is blank if any file is missing, because `index.html` loads the others. Upload **all** files.
 
-1. Unzip this file. Open the folder `Glass-Production-Intelligence`. You see about 30 files and no sub-folders.
+1. Unzip this file. Open the folder `Glass-Production-Intelligence`. You see about 32 files and no sub-folders.
 2. Open your repository, e.g. https://github.com/tayyab000111/Furnace. If it has files from earlier attempts, delete them first: easiest is **Settings → General → Danger Zone → Delete this repository**, then create it again with the same name, **Public**.
 3. In the repository click **Add file → Upload files**. In the folder, press **Ctrl + A** (select all) and drag all files onto the GitHub page. Wait until all files are listed (the `.wasm` file is 15 MB and takes a moment). Click **Commit changes**.
 4. The hidden `.nojekyll` file may not be selected by Ctrl + A on Windows. That is fine: the page works without it. To add it anyway: **Add file → Create new file**, name `.nojekyll`, leave empty, **Commit**.
@@ -35,7 +54,7 @@ Check: at the top right of the page it should say **Prediction models ready** af
 
 Open the page and wait a few seconds until the top right says **Prediction models ready**. Then:
 
-- **3D view**: drag to rotate, scroll to zoom, click any part to change it. View buttons: Furnace, Whole plant, Forming end, Top.
+- **3D view**: drag to rotate, scroll to zoom, click any part to change it. View buttons: Furnace, Section, Regenerators, Whole plant, Forming end, Top.
 - **Process inputs** (left): every change propagates to the 3D model, all indicators and every chart.
 - **Top bar**: Pause/Run, simulation speed, **Settle** (jump 24 h ahead), **Reset** (back to the 25 Nov 2026 HMI base case), **Save** (stamped JPEG/PDF + all inputs, kept 2 years in the browser).
 - **Tabs**: A Production · B Temperature · C Gas · D Environment · E Thermal · F Composition · G Delays · H Quality · I Emissions · J Decisions · AI models · Flow simulation · Data · Scenarios & history · Guide.
