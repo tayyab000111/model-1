@@ -19,6 +19,12 @@ Everything is in **one flat folder (about 32 files, no sub-folders)**, so GitHub
 | `source-code.zip` | Source code, training scripts, flow-simulation case and documentation (one file; GitHub does not need to unpack it). |
 | `README.md` | This file. |
 
+## What is new in version 5 (23 Dec 2026)
+
+- Assistant button and welcome message use the animated Belle Craft logo; contact details in the welcome.
+- Browser tab icon is the Belle Craft logo; name and company at the bottom of the page.
+- The language-model connection is no longer part of the app. It is an optional add-on file, `language-model.js`, delivered separately: put it next to `index.html` to bring the option back, delete it to remove it.
+
 ## What is new in version 4 (22 Dec 2026)
 
 - **B · Temperature rebuilt natively**: the original furnace model is no longer embedded or linked. Its 3D view, control screen, zone sections, forming-line cards, viscosity tool, graphs and constants are now part of the app and run on the same simulation as every other tab.
