@@ -6,7 +6,7 @@ It extends the earlier forehearth model (https://tayyab000111.github.io/Furnace/
 
 ## What is in this zip
 
-Everything is in **one flat folder (about 32 files, no sub-folders)**, so GitHub's web upload takes it in one go.
+Everything is in **one flat folder (32 files, no sub-folders)**, so GitHub's web upload takes it in one go.
 
 | File | What it is |
 |---|---|
@@ -16,8 +16,21 @@ Everything is in **one flat folder (about 32 files, no sub-folders)**, so GitHub
 | `logo.png` | The Belle Craft Glass logo. |
 | `synthetic_plant_year.csv`, `cfd_result.json` | Demonstration data and the flow-simulation result. |
 | `.nojekyll` | Hidden, empty file; tells GitHub to serve the files as they are. |
-| `source-code.zip` | Source code, training scripts, flow-simulation case and documentation (one file; GitHub does not need to unpack it). |
+| `source-code.zip` | Source code, Python plant model, training scripts, flow-simulation case and documentation (one file; GitHub does not need to unpack it). |
 | `README.md` | This file. |
+
+## What is new in version 6 (24 Dec 2026)
+
+- **Setpoints**: every SP field takes any value inside the equipment limits (typed, arrows or − / +); values outside are refused with the allowed range and the reason. PV follows SP.
+- **Full screen** for the 3D furnace simulation (Esc or "Exit full screen" returns); the duplicate 3D view in B · Temperature was removed.
+- **Alerts** in B and J: "Fix this alert" previews the smallest safe change and its effects, and applies it only after you confirm; "Suggestions / recommendations" shows the options with effects, affected modules and trade-offs. Nothing changes the plant without confirmation.
+- **Change highlighting**: values that depend on a change light up in light orange; round timer button next to the assistant (default 3 s, + / −, middle press switches it off).
+- **Factory and outdoor temperature** next to the clock: factory ambient (model input) and outdoor weather (live by town name, or entered by hand), each with its source and time.
+- **Viscosity is now temperature- and composition-dependent everywhere in the flow**: composition → VFT → viscosity at every point of the melt. The earlier flow simulation used a constant 32 Pa·s; the Flow simulation tab compares VFT viscosity, one effective viscosity and 32 Pa·s, shows the **viscosity distribution map**, and exports every field (JSON, CSV).
+- **OpenFOAM reference runs** re-done with the VFT viscosity law; `postprocess.py` exports every field with units, residuals and convergence. The VFT run did not settle; the app says so and does not use its numbers (see `docs/OPENFOAM.md`).
+- **Assistant** answers free questions from live data, with typos and either language: value, why, what affects it, how to raise or lower it (computed by running the model), recommendations.
+- **Charts**: axis titles with units on every chart; tooltips stay while hovering. Rolling numbers, drag-to-reorder top tiles, animated confirmations.
+- **Python version of the plant model** delivered separately (`Glass-Production-Intelligence-Python-model.zip`) and also inside `source-code.zip` (`python/`).
 
 ## What is new in version 5 (23 Dec 2026)
 
@@ -73,9 +86,9 @@ Open the page and wait a few seconds until the top right says **Prediction model
 | Viscosity from composition (Fluegel 2007) | Implemented and **checked against the paper**: melting points of all 7 standard glasses within 0.4 °C of the paper's model values. |
 | Melter, forehearth, energy, production, quality models | Implemented, running live. Forehearth calibrated to the 25 Nov 2026 HMI. **Glass, gob and defect values are estimates** until calibrated with plant measurements. |
 | Prediction models (melter surrogate, gas, quality, anomaly) | Trained, exported, **running in the browser**. Melter surrogate trained on 880 runs of the physics model. Gas/quality/anomaly models trained on a **synthetic** year: they prove the method, not plant accuracy. |
-| Flow simulation (CFD) | 2D case **prepared and executed** (about 24 h simulated). **Not mesh-checked, not validated**; constant viscosity overstates flow speed. |
+| Flow simulation | App flow model with viscosity from the VFT curve at every point; matches an exact solution within 2 %. **Not validated against plant measurements.** OpenFOAM reference: constant-viscosity run settled, VFT run did not settle (not used). |
 | Live sensor connection | REST and WebSocket readers implemented; **not connected to any plant**. |
-| Model tests | `npm test` in `app/` of the source: 23 of 23 checks pass. |
+| Model tests | `npm test` in `app/` of the source: 37 of 37 checks pass. Python model reproduces the app's base case. |
 
 Read `docs/ASSUMPTIONS_AND_LIMITS.md` inside `source-code.zip` before using numbers for decisions.
 
