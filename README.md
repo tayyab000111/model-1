@@ -19,6 +19,15 @@ Everything is in **one flat folder (32 files, no sub-folders)**, so GitHub's web
 | `source-code.zip` | Source code, Python plant model, training scripts, flow-simulation case and documentation (one file; GitHub does not need to unpack it). |
 | `README.md` | This file. |
 
+## What is new in version 7 (25 Dec 2026)
+
+- **Engineering Review & Optimization** (new tab): an automatic engineering review every 10 minutes by default (interval adjustable, custom value, on/off, "Run review now"), and again after parameters change. It runs in the background without blocking the page. Each review covers production, temperatures, setpoints, gas, environment, heat balance, quality, emissions, batch, redox, bubbles, flow and history, in seven categories. Recommendations are tested in the model and marked "Requires engineering validation"; nothing is applied without confirmation. History is kept in the browser, newest first; unread reviews are bold with a light-orange background. Each review lists its calculations, where the data comes from and the data still needed.
+- **Outdoor and factory hall temperatures** change over the simulated day. The hall can be a measured value or follow the outdoor temperature (with a 1 h lag); the melter walls respond in about 6 h and the forehearths in about 1.5 h. Controllers hold the furnace temperatures, so a colder hall shows as more gas, not colder glass. Measured, assumed and calculated values are labelled.
+- **Change tracking on every tab**: after an edit, exactly the dependent values, charts and series are highlighted light orange until they are reviewed (hover, "Mark reviewed", or viewing the tab).
+- **More realistic 3D furnace**: layered refractories, arched crown, regenerators, steelwork, section cutaway and burner glow.
+- **Interface**: orange hover glow and modified markers on tabs and sidebar groups, one-second chart animations on tab change (off when the system asks for reduced motion). The "What changed and why" card was removed from Flow simulation.
+- **Chinese / English**: all screens, tooltips, dropdowns, messages and the generated review text are available in both languages.
+
 ## What is new in version 6 (24 Dec 2026)
 
 - **Setpoints**: every SP field takes any value inside the equipment limits (typed, arrows or − / +); values outside are refused with the allowed range and the reason. PV follows SP.
@@ -105,3 +114,14 @@ npm run build    # writes the website to ../site (upload all its files to the re
 Retrain the prediction models on plant data: see `docs/MODELS.md` in `source-code.zip`.
 
 Tayyab Sohail · Belle Craft Glass · R&D
+
+## Version 7.1 (25 Dec 2026)
+- Highlight button restored to the seconds display with + and − (crash fixed).
+- Orange tab dots appear only after a real change and clear when the tab is opened.
+- B · Temperature viscosity tool reaches ±1.00 log η (for example 1.97 → 2.97) inside equipment limits; the forehearth cooling damper is used as a second lever.
+- All charts use the same fast, smooth entry and update transition.
+- Engineering Review & Optimization: export all reviews as PDF, CSV or Excel.
+
+## Version 7.2 (25 Dec 2026)
+- Every chart animates when its tab opens, with the same 0.9 s ease-out as the melter heat balance: bars and stacked bars grow from the baseline, pies and doughnuts sweep, lines and areas rise into place, flow fields and arrow maps sweep in, heatmaps and contour plots are revealed left to right.
+- The seconds text is centred in the round highlight button.
